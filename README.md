@@ -75,7 +75,7 @@ GitHub Actions runs lint and build for pull requests and publishes successful bu
 
 - This is a training interface, not a production photo-sharing service. Submissions depend on the external academy server and do not become new gallery posts here. Comments are read-only.
 - The original fixed-width layout is intended for desktop browsers; it is not optimized for phones.
-- The original dependency versions are retained. Uploads have no client-side size limit.
+- The original build and lint stack is retained with compatible patches. Legacy development dependencies still produce `npm audit` warnings; they are not shipped with the static site. Uploads have no client-side size limit.
 
 ---
 
