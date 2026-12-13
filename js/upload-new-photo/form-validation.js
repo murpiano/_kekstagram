@@ -25,7 +25,7 @@ const description = form.description;
 let errorMessage = '';
 
 const validateHashtags = (value) => {
-  if (!value.length) {
+  if (!value.trim().length) {
     return true;
   }
 

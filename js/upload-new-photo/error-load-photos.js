@@ -7,6 +7,9 @@ const errorLoadDataTemplate = getTemplate('data-error');
 
 const errorLoadPhotos = () => {
   const errorArea = errorLoadDataTemplate.cloneNode(true);
+  errorArea.querySelector('h2').textContent =
+    'Сервер недоступен. Показаны демонстрационные фотографии';
+  errorArea.setAttribute('role', 'status');
   body.append(errorArea);
 
   setTimeout(() => {

@@ -13,7 +13,7 @@ const RandomFilterParams = {
 
 const filterRandom = (photos) =>
   photos
-    .toSorted(sortRandom)
+    .slice().sort(sortRandom)
     .slice(RandomFilterParams.MIN, RandomFilterParams.MAX);
 
 const getCommentsAmount = (photo) => photo.comments.length;
@@ -25,7 +25,7 @@ const sortByComments = (photoA, photoB) => {
   return commentsB - commentsA;
 };
 
-const sortDiscussed = (photos) => photos.toSorted(sortByComments);
+const sortDiscussed = (photos) => photos.slice().sort(sortByComments);
 
 const idToFilter = {
   [Filters.RANDOM_FILTER]: filterRandom,

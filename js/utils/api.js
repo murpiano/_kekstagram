@@ -11,13 +11,20 @@ const Method = {
 };
 
 const load = async (route, method = Method.GET, body = null) => {
-  const response = await fetch(`${BASE_URL}${route}`, { method, body });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10_000);
 
-  if (!response.ok) {
-    throw new Error();
+  try {
+    const response = await fetch(`${BASE_URL}${route}`, {
+      method, body, signal: controller.signal,
+    });
+    if (!response.ok) {
+      throw new Error();
+    }
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
   }
-
-  return await response.json();
 };
 
 const getPhotos = () => load(Route.GET_DATA);

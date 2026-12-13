@@ -1,6 +1,6 @@
 const SubmitButtonText = {
-  IDLE: 'Сохранить',
-  SENDING: 'Сохраняю...',
+  IDLE: 'Опубликовать',
+  SENDING: 'Публикую...',
 };
 
 const formSubmitButton = document.querySelector('.img-upload__submit');

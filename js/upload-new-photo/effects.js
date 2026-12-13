@@ -86,6 +86,7 @@ effectsList.addEventListener('change', () => {
 });
 
 const resetSlider = () => {
+  form.effect.value = 'none';
   sliderFieldset.classList.add('hidden');
   customSlider.updateOptions(filterParameters.none.slider);
 };

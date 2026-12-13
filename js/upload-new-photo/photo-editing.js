@@ -36,4 +36,4 @@ zoomUpButton.addEventListener('click', () => {
   setScale(currentScale + ScaleParameters.STEP);
 });
 
-export const resetScale = () => previewImage.style.removeProperty('transform');
+export const resetScale = () => setScale(ScaleParameters.MAX);
