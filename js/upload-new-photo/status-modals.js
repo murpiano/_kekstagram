@@ -5,8 +5,11 @@ const templateSuccess = getTemplate('success');
 const templateError = getTemplate('error');
 const body = document.body;
 
-const createNotification = (template, captureEscape = false) => {
+const createNotification = (template, captureEscape = false, message) => {
   const modal = template.cloneNode(true);
+  if (message) {
+    modal.querySelector('h2').textContent = message;
+  }
   body.append(modal);
   const button = modal.querySelector(`.${modal.className}__button`);
 
@@ -37,4 +40,8 @@ const createNotification = (template, captureEscape = false) => {
 const showSuccessfullSubmission = () => createNotification(templateSuccess);
 const showFailSubmission = () => createNotification(templateError, true);
 
-export { showSuccessfullSubmission, showFailSubmission };
+const showInvalidPhoto = () => createNotification(
+  templateError, true, 'Выберите фотографию в формате JPG или PNG'
+);
+
+export { showSuccessfullSubmission, showFailSubmission, showInvalidPhoto };

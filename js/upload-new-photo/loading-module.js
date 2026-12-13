@@ -9,6 +9,7 @@ import { parsePhoto } from './upload-new-photo.js';
 import {
   showSuccessfullSubmission,
   showFailSubmission,
+  showInvalidPhoto,
 } from './status-modals.js';
 
 const form = document.querySelector('.img-upload__form');
@@ -29,7 +30,11 @@ const onDocumentPressEscape = (evt) => {
 
 filename.addEventListener('change', (evt) => {
   evt.preventDefault();
-  parsePhoto(filename.files[0]);
+  if (!parsePhoto(filename.files[0])) {
+    filename.value = '';
+    showInvalidPhoto();
+    return;
+  }
   toggleModalClasses(editingModal, true);
   document.addEventListener('keydown', onDocumentPressEscape);
 });

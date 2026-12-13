@@ -1,101 +1,82 @@
-![Kekstagram](docs/screenshot.jpg)
-
 # Kekstagram
 
-A photo feed with an upload form, where you can put an effect on a picture and add hashtags
-before posting it. Plain JavaScript modules, built with Vite.
+<img src="docs/screenshot.jpg" width="100%" alt="Kekstagram photo gallery with upload and feed filters">
 
-This is a training project, the first of three I built at HTML Academy in 2024. I wrote it from
-February to April 2024 on the course
-[JavaScript. Professional web interface development](https://htmlacademy.ru/intensive/javascript),
-and mentor [Arthur Litovko](https://htmlacademy.ru/profile/id6927) reviewed the pull requests.
-The markup and styles came with the task. The reviewed original
-lives in [htmlacademy-javascript/2483435-kekstagram-31](https://github.com/htmlacademy-javascript/2483435-kekstagram-31).
+---
 
-[Live demo](https://htmlacademy-javascript.github.io/2483435-kekstagram-31/16/) · [How it works](#how-it-works) · [Run locally](#run-locally)
+Kekstagram is an HTML Academy training project for the browser: browse a photo feed, read comments, and edit a picture before uploading it. Kept in my portfolio as an example of my early web development work.
 
-The demo is the academy build of pull request #16. The last review fixes (#18 and #19) are in
-this repository but not in that build.
+[![CI](https://github.com/murpiano/_kekstagram/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_kekstagram/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
+
+[Demo](https://murpiano.github.io/_kekstagram/)
+
+[What you can do](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[Testing](#testing)&emsp;[Rough edges](#rough-edges)
 
 ## What you can do
 
-Scroll through 25 photos from the academy server and open any of them full size with its likes
-and comments. Comments show up five at a time. Switch the feed between the default order, 10
-random photos and the most discussed ones. Pick a `.jpg`, `.jpeg` or `.png` from your disk to open
-the editor: zoom it from 25% to 100%, apply one of five effects with a slider, write up to five
-hashtags and a caption of up to 140 characters, then send it to the server.
+- Browse photos in the original order, a random selection of 10, or by comment count.
+- Open a photo with its likes and comments; load five comments at a time.
+- Select a JPG or PNG, scale it from 25% to 100%, and apply five adjustable effects.
+- Add up to five unique hashtags and a caption of up to 140 characters, then submit to the training server.
 
 ## How it works
 
-### Loading and filters
+### Learning background
 
-`js/main.js` fetches the photos once through `js/utils/api.js`, keeps them in memory and renders
-the thumbnails from a `<template>`. The filter buttons only appear after the data arrives. Each
-filter is a plain function in `js/filters/filter-options.js` that returns a new array with
-`toSorted`, and the redraw goes through a 500 ms debounce, so fast clicking doesn't rebuild the
-grid on every click.
+This is the first of three projects I built at HTML Academy in 2024, written from February to April on the course [JavaScript. Professional web interface development](https://htmlacademy.ru/intensive/javascript). Mentor [Arthur Litovko](https://htmlacademy.ru/profile/id6927) reviewed the pull requests. HTML Academy supplied the markup, styles, and image assets; I implemented the JavaScript behavior.
 
-### Full-size photo and comments
+The reviewed original is preserved in [htmlacademy-javascript/2483435-kekstagram-31](https://github.com/htmlacademy-javascript/2483435-kekstagram-31). This portfolio copy includes small maintenance fixes. The demo builds from this repository's current `master` branch.
 
-The big photo reuses one modal. `js/show-big-photo/comments.js` keeps the full comment list and
-appends the next slice of five on every click of the loader button. The first five are rendered
-by calling that same click handler, so there is one code path for both cases.
+### Gallery and editor
 
-### Upload form
+Plain JavaScript modules handle the gallery, filters, comments, and upload form. Vite builds the site; Pristine validates form fields and noUiSlider controls effect intensity. Filters work on copies of the photo list with a 500 ms debounce.
 
-The editor is one `<form>`. Closing it calls `form.reset()`, and the `reset` listener in
-`js/upload-new-photo/loading-module.js` puts the slider, the scale and the validation back.
-Effects live in a table in `js/upload-new-photo/effects.js`: each entry has slider options for
-noUiSlider and a function that turns the value into a CSS `filter`. Adding an effect means one
-more entry.
+Photos and uploads use the HTML Academy API. If loading fails or takes longer than 10 seconds, the gallery shows 25 bundled sample photos with explicitly synthetic likes and comments. A notice identifies this fallback. Upload failures keep the editor open for another attempt; they never report a successful upload.
 
-Hashtags are checked with Pristine. `form-validation.js` splits the field on spaces before `#`,
-then checks count, duplicates, the leading `#`, length and allowed characters, and remembers the
-first error so Pristine can show it. The submit button is blocked while the request is in flight.
+## Install
 
-## Run locally
+### For users
+
+[Demo](https://murpiano.github.io/_kekstagram/)
+
+Open a photo to read its comments, or choose **Загрузить** to try the editor. The interface is in Russian. No account or installation is required.
+
+### For developers
+
+The original toolchain declares Node.js 18 and npm 9. Lint and production build are also checked locally with Node.js 24.
 
 ```bash
 git clone https://github.com/murpiano/_kekstagram.git
 cd _kekstagram
-npm install
-
-npm start         # Vite dev server
-npm run lint      # ESLint with the academy config
-npm run build     # production build into dist/
-npm run preview   # serve the build
+npm ci
+npm start
 ```
 
-`package.json` asks for Node 18 and npm 9. The project also builds on Node 24.
+Open `http://localhost:3000`. To build and preview:
 
-There are no tests. In the academy repository `.github/workflows/check.yml` ran the linter on
-every pull request. Photos and uploads go to `https://31.javascript.htmlacademy.pro/kekstagram`.
-
-## Where things live
-
-```text
-js/
-├── main.js               loads the photos and starts everything
-├── thumbnails.js         renders the grid
-├── filters/              filter buttons and sort functions
-├── show-big-photo/       full-size modal and comments
-├── upload-new-photo/     editor, effects, validation, sending
-└── utils/                API calls, debounce, modal helpers
+```bash
+npm run build
+npm run preview
 ```
 
-One folder per screen feature. Markup, styles and images come from the academy and sit in
-`index.html`, `css/` and `img/`.
+The production output is `build/`.
+
+## Testing
+
+```bash
+npm run lint
+npm run build
+```
+
+GitHub Actions runs lint and build for pull requests and publishes successful builds from `master` to GitHub Pages. Browser checks cover gallery filters, comments, image selection, form reset, validation, and upload failure recovery. There is no committed automated browser test suite.
 
 ## Rough edges
 
-- The editor opens for any file. `parsePhoto` returns `false` for other extensions, but
-  `loading-module.js` ignores it and shows the previous preview.
-- After the form closes, `resetScale` removes the transform, but `currentScale` in
-  `photo-editing.js` keeps the old value. The next zoom click starts from there.
-- There is no file size limit on uploads.
-- Everything depends on the academy server. If it goes down, the feed stays empty and an error
-  banner shows for five seconds.
+- This is a training interface, not a production photo-sharing service. Submissions depend on the external academy server and do not become new gallery posts here. Comments are read-only.
+- The original fixed-width layout is intended for desktop browsers; it is not optimized for phones.
+- The original build and lint stack is retained with compatible patches. Legacy development dependencies still produce `npm audit` warnings; they are not shipped with the static site. Uploads have no client-side size limit.
 
 ---
 
-<sub>[Bogdan Trotsenko](https://github.com/murpiano) · [murpiano](https://github.com/murpiano) · [Telegram](https://t.me/murpiano)</sub>
+<a href="https://github.com/murpiano"><img src="resources/murpiano-signature.gif" alt="Authored by murpiano" height="95"></a>

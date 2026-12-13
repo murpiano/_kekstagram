@@ -3,8 +3,14 @@ const FILE_TYPES = ['.jpg', '.jpeg', '.png'];
 const photoPreview = document.querySelector('.img-upload__preview img');
 const photoPreviewEffects = document.querySelectorAll('.effects__preview');
 
+let previewUrl;
+
 const updatePhoto = (file) => {
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+  }
   const url = URL.createObjectURL(file);
+  previewUrl = url;
   const filtersBackground = `url(${url})`;
 
   photoPreview.src = url;
@@ -19,7 +25,7 @@ const validateExt = (fileName) => {
 };
 
 export const parsePhoto = (file) => {
-  if (validateExt(file.name)) {
+  if (file && validateExt(file.name)) {
     updatePhoto(file);
     return true;
   }

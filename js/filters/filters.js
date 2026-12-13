@@ -32,8 +32,8 @@ const handleSelectFilters = (photos) => {
   filtersForm.classList.remove('img-filters--inactive');
 
   filterItems.addEventListener('click', (evt) => {
-    const newFilter = evt.target;
-    if (activeFilter !== newFilter) {
+    const newFilter = evt.target.closest('.img-filters__button');
+    if (newFilter && activeFilter !== newFilter) {
       switchButtons(newFilter);
       debouncedSortPhotos(newFilter.id, photos);
     }
