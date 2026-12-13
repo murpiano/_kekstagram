@@ -26,7 +26,7 @@ Kekstagram is an HTML Academy training project for the browser: browse a photo f
 
 This is the first of three projects I built at HTML Academy in 2024, written from February to April on the course [JavaScript. Professional web interface development](https://htmlacademy.ru/intensive/javascript). Mentor [Arthur Litovko](https://htmlacademy.ru/profile/id6927) reviewed the pull requests. HTML Academy supplied the markup, styles, and image assets; I implemented the JavaScript behavior.
 
-The reviewed original is preserved in [htmlacademy-javascript/2483435-kekstagram-31](https://github.com/htmlacademy-javascript/2483435-kekstagram-31). This portfolio copy includes small maintenance fixes. The demo builds from this repository's current `master` branch.
+The reviewed original is preserved in [htmlacademy-javascript/2483435-kekstagram-31](https://github.com/htmlacademy-javascript/2483435-kekstagram-31). This portfolio copy includes small maintenance fixes. The demo builds from this repository's current `main` branch.
 
 ### Gallery and editor
 
@@ -69,7 +69,7 @@ npm run lint
 npm run build
 ```
 
-GitHub Actions runs lint and build for pull requests and publishes successful builds from `master` to GitHub Pages. Browser checks cover gallery filters, comments, image selection, form reset, validation, and upload failure recovery. There is no committed automated browser test suite.
+GitHub Actions runs lint and build for pull requests and publishes successful builds from `main` to GitHub Pages. Browser checks cover gallery filters, comments, image selection, form reset, validation, and upload failure recovery. There is no committed automated browser test suite.
 
 ## Rough edges
 
