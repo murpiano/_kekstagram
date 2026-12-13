@@ -7,7 +7,6 @@
 Kekstagram is an HTML Academy training project for the browser: browse a photo feed, read comments, and edit a picture before uploading it. Kept in my portfolio as an example of my early web development work.
 
 [![CI](https://github.com/murpiano/_kekstagram/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_kekstagram/actions/workflows/check.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
 [Demo](https://murpiano.github.io/_kekstagram/)
 
