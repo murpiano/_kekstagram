@@ -1,49 +1,51 @@
 # Kekstagram
 
-<img src="docs/screenshot.jpg" width="100%" alt="Kekstagram photo gallery with upload and feed filters">
+Русский&emsp;[English](README.en.md)
+
+<img src="docs/screenshot.jpg" width="100%" alt="Галерея Kekstagram с загрузкой фотографий и фильтрами ленты">
 
 ---
 
-Kekstagram is an HTML Academy training project for the browser: browse a photo feed, read comments, and edit a picture before uploading it. Kept in my portfolio as an example of my early web development work.
+Kekstagram – учебный проект HTML Academy для браузера: лента фотографий, просмотр комментариев и редактор изображения перед загрузкой. Сохранён в портфолио как пример моих первых работ в веб-разработке.
 
 [![CI](https://github.com/murpiano/_kekstagram/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_kekstagram/actions/workflows/check.yml)
 
-[Demo](https://murpiano.github.io/_kekstagram/)
+[Демонстрация](https://murpiano.github.io/_kekstagram/)
 
-[What you can do](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[Testing](#testing)&emsp;[Rough edges](#rough-edges)
+[Возможности](#возможности)&emsp;[Как это работает](#как-это-работает)&emsp;[Установка](#установка)&emsp;[Проверка](#проверка)&emsp;[Ограничения](#ограничения)
 
-## What you can do
+## Возможности
 
-- Browse photos in the original order, a random selection of 10, or by comment count.
-- Open a photo with its likes and comments; load five comments at a time.
-- Select a JPG or PNG, scale it from 25% to 100%, and apply five adjustable effects.
-- Add up to five unique hashtags and a caption of up to 140 characters, then submit to the training server.
+- Просмотр фотографий в исходном порядке, случайной подборке из 10 снимков или по числу комментариев.
+- Открытие фотографии с отметками «Нравится» и комментариями; загрузка по пять комментариев.
+- Выбор JPG или PNG, масштабирование от 25% до 100% и пять регулируемых эффектов.
+- До пяти уникальных хештегов и подпись длиной до 140 символов с отправкой на учебный сервер.
 
-## How it works
+## Как это работает
 
-### Learning background
+### Учебный контекст
 
-This is the first of three projects I built at HTML Academy in 2024, written from February to April on the course [JavaScript. Professional web interface development](https://htmlacademy.ru/intensive/javascript). Mentor [Arthur Litovko](https://htmlacademy.ru/profile/id6927) reviewed the pull requests. HTML Academy supplied the markup, styles, and image assets; I implemented the JavaScript behavior.
+Первый из трёх проектов, выполненных мной в HTML Academy в 2024 году. Работа велась с февраля по апрель на курсе [«JavaScript. Профессиональная разработка веб-интерфейсов»](https://htmlacademy.ru/intensive/javascript). Наставник [Артур Литовко](https://htmlacademy.ru/profile/id6927) проверял pull request. Академия предоставила разметку, стили и изображения; я реализовал поведение интерфейса на JavaScript.
 
-The reviewed original is preserved in [htmlacademy-javascript/2483435-kekstagram-31](https://github.com/htmlacademy-javascript/2483435-kekstagram-31). This portfolio copy includes small maintenance fixes. The demo builds from this repository's current `main` branch.
+Проверенный наставником оригинал сохранён в [htmlacademy-javascript/2483435-kekstagram-31](https://github.com/htmlacademy-javascript/2483435-kekstagram-31). Эта копия содержит небольшие исправления для поддержки проекта. Демонстрация собирается из текущей ветки `main` этого репозитория.
 
-### Gallery and editor
+### Галерея и редактор
 
-Plain JavaScript modules handle the gallery, filters, comments, and upload form. Vite builds the site; Pristine validates form fields and noUiSlider controls effect intensity. Filters work on copies of the photo list with a 500 ms debounce.
+Галерея, фильтры, комментарии и форма загрузки реализованы отдельными модулями JavaScript. Vite собирает сайт, Pristine проверяет поля формы, noUiSlider управляет интенсивностью эффектов. Фильтры работают с копиями списка фотографий и задержкой обработки 500 мс.
 
-Photos and uploads use the HTML Academy API. If loading fails or takes longer than 10 seconds, the gallery shows 25 bundled sample photos with explicitly synthetic likes and comments. A notice identifies this fallback. Upload failures keep the editor open for another attempt; they never report a successful upload.
+Фотографии и загрузка используют API HTML Academy. При ошибке или ожидании дольше 10 секунд галерея показывает 25 встроенных фотографий с явно обозначенными примерными лайками и комментариями. Об этом сообщает уведомление. При ошибке отправки редактор остаётся открытым для повторной попытки; ложное сообщение об успешной загрузке не появляется.
 
-## Install
+## Установка
 
-### For users
+### Для пользователей
 
-[Demo](https://murpiano.github.io/_kekstagram/)
+[Демонстрация](https://murpiano.github.io/_kekstagram/)
 
-Open a photo to read its comments, or choose **Загрузить** to try the editor. The interface is in Russian. No account or installation is required.
+Откройте фотографию, чтобы прочитать комментарии, или нажмите **Загрузить**, чтобы попробовать редактор. Интерфейс на русском языке. Регистрация и установка не нужны.
 
-### For developers
+### Для разработчиков
 
-The original toolchain declares Node.js 18 and npm 9. Lint and production build are also checked locally with Node.js 24.
+Исходные инструменты проекта рассчитаны на Node.js 18 и npm 9. Линтер и сборка также проверялись локально с Node.js 24.
 
 ```bash
 git clone https://github.com/murpiano/_kekstagram.git
@@ -52,29 +54,29 @@ npm ci
 npm start
 ```
 
-Open `http://localhost:3000`. To build and preview:
+Откройте `http://localhost:3000`. Сборка и предварительный просмотр:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The production output is `build/`.
+Результат сборки находится в `build/`.
 
-## Testing
+## Проверка
 
 ```bash
 npm run lint
 npm run build
 ```
 
-GitHub Actions runs lint and build for pull requests and publishes successful builds from `main` to GitHub Pages. Browser checks cover gallery filters, comments, image selection, form reset, validation, and upload failure recovery. There is no committed automated browser test suite.
+GitHub Actions запускает линтер и сборку для pull request и публикует успешные сборки `main` на GitHub Pages. В браузере проверялись фильтры галереи, комментарии, выбор изображения, сброс формы, валидация и восстановление после ошибки загрузки. Автоматизированных браузерных тестов в репозитории нет.
 
-## Rough edges
+## Ограничения
 
-- This is a training interface, not a production photo-sharing service. Submissions depend on the external academy server and do not become new gallery posts here. Comments are read-only.
-- The original fixed-width layout is intended for desktop browsers; it is not optimized for phones.
-- The original build and lint stack is retained with compatible patches. Legacy development dependencies still produce `npm audit` warnings; they are not shipped with the static site. Uploads have no client-side size limit.
+- Учебный интерфейс: отправка зависит от внешнего сервера академии, загруженные изображения не становятся новыми публикациями в этой галерее. Комментарии доступны только для чтения.
+- Исходная фиксированная ширина рассчитана на настольные браузеры; интерфейс не оптимизирован для телефонов.
+- Исходные инструменты сборки и проверки сохранены с совместимыми исправлениями. Устаревшие зависимости разработки вызывают предупреждения `npm audit`, но не входят в опубликованный статический сайт. Ограничения размера файла на стороне клиента нет.
 
 ---
 
